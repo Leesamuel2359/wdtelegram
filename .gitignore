@@ -1,0 +1,46 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local runtime data
+data/browser-profile/
+data/*.db
+data/*.db-*
+data/*.sqlite
+data/*.sqlite3
+
+# Keep source CSVs trackable unless you decide they are sensitive.
+# Uncomment this if you do not want cost/reference CSVs in Git:
+# data/*.csv
+data/batch_scan_*.csv
+data/listing_audit_*.csv
+data/listing_errors_*.csv
+!data/cost_prices.csv
+
+# Debug output and logs
+debug/
+*.log
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Docker/local build noise
+*.pid
+*.tmp
+*.bak
