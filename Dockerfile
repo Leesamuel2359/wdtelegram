@@ -38,7 +38,7 @@ RUN pip install --no-cache-dir -r requirements.txt \
     && playwright install chromium
 
 COPY . .
-RUN mkdir -p data
+RUN mkdir -p data seed-data \
+    && if [ -f data/cost_prices.csv ]; then cp data/cost_prices.csv seed-data/cost_prices.csv; fi
 
-CMD ["python", "-m", "app"]
-
+CMD ["python", "scripts/docker_entrypoint.py"]
