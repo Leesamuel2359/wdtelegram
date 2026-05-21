@@ -85,6 +85,12 @@ class PlaywrightBrowserManager:
             "timezone_id": "Asia/Singapore",
             "user_agent": DEFAULT_USER_AGENT,
             "viewport": {"width": 1365, "height": 900},
+            "args": [
+                "--disable-dev-shm-usage",
+                "--disable-gpu",
+                "--disable-software-rasterizer",
+                "--no-sandbox",
+            ],
         }
         if self.settings.proxy_url:
             launch_args["proxy"] = {"server": self.settings.proxy_url}
