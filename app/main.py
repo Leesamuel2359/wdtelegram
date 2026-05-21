@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 
 from telegram.ext import Application
 
@@ -19,6 +20,13 @@ def main() -> None:
     asyncio.set_event_loop(asyncio.new_event_loop())
     settings = get_settings()
     configure_logging(settings.log_level)
+    logging.getLogger(__name__).info(
+        "Runtime config loaded version=%s max_workers=%s parallel_pages=%s scroll_rounds=%s",
+        os.getenv("APP_VERSION", "local"),
+        settings.max_workers,
+        settings.parallel_pages,
+        settings.scroll_rounds,
+    )
     if not settings.telegram_bot_token:
         raise RuntimeError("TELEGRAM_BOT_TOKEN is not set. Copy .env.example to .env and configure it.")
 
